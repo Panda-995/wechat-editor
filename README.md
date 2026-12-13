@@ -1,5 +1,11 @@
 # 公众号像素风编辑器 · WeChat Pixel Editor
 
+![React 19](https://img.shields.io/badge/React-19-61DAFB.svg)
+![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6.svg)
+![Gemini](https://img.shields.io/badge/AI-Gemini-purple)
+![OpenAI](https://img.shields.io/badge/AI-OpenAI-008C75)
+[![Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 用 Markdown 写稿，在预览区切换排版主题，再把带样式的正文复制到微信公众号后台。常用的开场白、文末引导语和分隔线可以存成片段，下次写稿直接插入。基础排版不需要 AI 密钥。
 
 [内置主题与配置](constants.ts) · [源码](App.tsx) · [反馈问题](https://github.com/Panda-995/wechat-editor/issues)
