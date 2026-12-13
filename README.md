@@ -1,118 +1,60 @@
-# 🎮 微信公众号像素风编辑器 (WeChat Pixel Editor)
+# 公众号像素风编辑器 · WeChat Pixel Editor
 
-> 专为微信公众号创作者打造的**极致像素风** Markdown 编辑器，内置 Google Gemini AI 强大助手。
+用 Markdown 写稿，在预览区切换排版主题，再把带样式的正文复制到微信公众号后台。常用的开场白、文末引导语和分隔线可以存成片段，下次写稿直接插入。基础排版不需要 AI 密钥。
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![React](https://img.shields.io/badge/React-18-blue)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)
-![Gemini AI](https://img.shields.io/badge/AI-Gemini-purple)
+[内置主题与配置](constants.ts) · [源码](App.tsx) · [反馈问题](https://github.com/Panda-995/wechat-editor/issues)
 
-## ✨ 项目亮点
+## 先排一篇试试
 
-### 🎨 极致像素美学
-- 全站采用复古像素风格设计（8-bit/16-bit 视觉体验）。
-- 精心调教的像素组件：按钮、弹窗、输入框均带有复古阴影与交互反馈。
-- **纯中文界面**，操作直观友好。
+1. 新建文章，粘贴一段带二级标题、引用和列表的 Markdown。
+2. 切换主题和手机预览，重点看标题间距、长链接和代码块。想调整局部样式，可以编辑自定义主题的 CSS。
+3. 使用编辑器的复制功能，将结果粘贴到公众号后台正文区。发送手机预览，再确认图片已加载、样式没有被后台过滤。
 
-### 🤖 强大的 AI 赋能 (Google Gemini)
-- **AI 写作助手**：润色文章、检查错别字、修正病句、生成摘要、扩写段落。
-- **AI 智能排版**：一键分析 Markdown 结构，自动优化标题层级、段落间距和列表样式。
-- **AI 绘图**：支持文生图（DALL·E 3 / Gemini Image），生成后**一键插入**文章。
-- **AI 主题生成**：用自然语言描述（如"赛博朋克风"），AI 自动生成专属 CSS 排版主题。
+复制的是排版结果，**不会自动发布文章**。如果复制失败，优先使用 `localhost` 或 HTTPS，并确认浏览器允许访问剪贴板。
 
-### 📱 公众号深度适配
-- **所见即所得**：左侧 Markdown 编辑，右侧实时预览（支持手机/平板/桌面多端模拟）。
-- **一键复制**：完美转换 Markdown 为微信公众号兼容的 HTML/CSS 格式，带样式直接粘贴。
-- **排版主题库**：内置 8+ 款精美主题（简约、深色、文艺、科技等），支持自定义和 CSS 源码修改。
-- **字数统计**：精准统计标题、正文及总字数，提供公众号篇幅建议。
+## 启动方式
 
-### 🛠️ 实用工具箱
-- **常用片段库**：一键插入引导语、免责声明、分割线等高频文案。
-- **本地化存储**：文章草稿、配置项、历史记录均存储在浏览器本地 (Local Storage)，**无隐私泄露风险**。
-- **数据导入导出**：支持 JSON 格式备份与恢复用户数据。
+以下两种方式任选一种，都从仓库根目录开始：
 
-## 🚀 快速开始
+```bash
+git clone https://github.com/Panda-995/wechat-editor.git
+cd wechat-editor
+```
 
-### 1. 环境准备
-确保您的环境已安装 [Node.js](https://nodejs.org/) (推荐 v16+)。
+### Docker
 
-### 2. 安装依赖
+```bash
+docker build -t wechat-editor:local .
+docker run -d --name wechat-editor -p 127.0.0.1:8080:80 wechat-editor:local
+```
+
+打开 [localhost:8080](http://localhost:8080)。[Nginx](nginx.conf) 在容器内监听 **80** 端口；要换访问端口，改映射里的 `8080`。
+
+### 本地开发
+
+建议使用 Node.js 22 LTS 和 npm。项目基于 React 19、TypeScript、Vite 6，使用 Prism.js 高亮代码。
+
 ```bash
 npm install
-# 或者
-yarn install
+npm run dev
 ```
 
-### 3. 启动项目
-```bash
-npm start
-# 或者
-yarn start
-```
-项目将在 `http://localhost:3000` 启动。
+默认访问 [localhost:3000](http://localhost:3000)，以终端输出为准。`npm run build` 生成静态文件，`npm run preview` 在本机预览构建结果。
 
-## 🐳 Docker 部署
+## 换电脑前先备份
 
-无需配置本地环境，直接使用 Docker 镜像启动：
+文章、自定义主题、片段和设置保存在浏览器本地。即使是同一台 NAS，用 IP、域名或不同端口打开，也可能看到不同的草稿列表。
 
-```bash
-docker run -d -p 3000:80 --name wechat-editor ghcr.io/panda-995/wechat-editor:v1.1
-```
+切换访问地址或清理浏览器前，先导出 `用户数据备份.json`，再到新地址导入。备份包含文章、主题和片段，**不包含 AI 配置**。在新设备上确认内容完整后再清理旧数据。
 
-启动后访问 `http://localhost:3000` 即可使用。
+## 可选：AI 辅助
 
-## ⚙️ AI 功能配置指南
+在设置中选择 Gemini 或 OpenAI 兼容服务，填写密钥和模型。可以用来润色、生成摘要、调整排版或生成主题；绘图还需要服务商支持对应的图片模型。
 
-本编辑器利用 Google Gemini API 实现智能化功能。使用前请按以下步骤配置：
+调用 AI 时，所提交的内容会发送给所选服务。密钥保存在浏览器端，不要在公共设备上保存个人密钥，也不要把密钥写进公开镜像。
 
-1. 获取 API Key：前往 [Google AI Studio](https://aistudio.google.com/) 申请。
-2. 打开编辑器，点击顶部 **"设置"** 按钮。
-3. 切换到 **"AI 全局配置"** 标签页。
-4. 在 **AI 对话模型配置** 中填写您的 `API Key`（推荐模型：`gemini-3-flash-preview`）。
-5. (可选) 配置 **AI 绘图模型**，如需使用绘图功能。
-6. 点击 "测试接口" 确保连接成功。
+[历史版本说明](https://github.com/Panda-995/wechat-editor/blob/4c5e56038bf14269ea62b1a6c45da0a369af9621/README.md#更新日志)
 
-> **注意**：所有 API Key 仅保存在您本地浏览器的 LocalStorage 中，不会上传至任何第三方服务器。
+## 许可证
 
-## 📖 操作快捷键
-
-| 功能 | Windows/Linux | Mac |
-| --- | --- | --- |
-| **加粗** | `Ctrl + B` | `Cmd + B` |
-| **斜体** | `Ctrl + I` | `Cmd + I` |
-| **保存** | `Ctrl + S` | `Cmd + S` |
-| **复制公众号格式** | `Ctrl + Shift + C` | `Cmd + Shift + C` |
-
-## 📅 更新日志
-
-### v1.1.0 - 2025-02-23
-- **✨ 文章列表管理**：新增左侧文章列表栏，支持多篇文章管理、快速切换、重命名及一键创建副本。
-- **🔄 同步滚动**：实现了编辑器与预览区的双向同步滚动，长文对照更轻松。
-- **🗑️ 删除功能修复**：优化了文章删除逻辑，新增自定义像素风确认弹窗，解决了无法删除的问题。
-- **📋 纯文本粘贴**：设置中增加“强制纯文本粘贴”开关，粘贴时自动清除格式。
-- **🛠️ 体验优化**：优化了 UI 布局，修复了部分已知 Bug。
-
-## 📂 项目结构
-
-```
-src/
-├── components/        # UI 组件
-│   ├── Editor.tsx     # Markdown 编辑器核心
-│   ├── Preview.tsx    # 实时预览组件
-│   ├── AIModal.tsx    # AI 助手弹窗 (对话/绘图/排版)
-│   ├── ThemeModal.tsx # 主题管理弹窗
-│   └── PixelComponents.tsx # 基础像素风组件库
-├── services/          # 业务逻辑
-│   └── geminiService.ts # Google Gemini API 调用封装
-├── types.ts           # TypeScript 类型定义
-├── constants.ts       # 默认配置、内置主题 CSS、预设片段
-├── App.tsx            # 主应用入口
-└── index.css          # 全局样式 (Tailwind 引入)
-```
-
-## 📄 许可证
-
-MIT License. 
-
----
-*Created with ❤️ for WeChat Creators.*
+[Apache License 2.0](LICENSE)
